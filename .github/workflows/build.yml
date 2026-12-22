@@ -15,6 +15,10 @@ jobs:
       - name: Unzip project
         run: unzip -o Hafizlik_GitHub_Projesi.zip
 
+      - name: Fix Kotlin duplicate classes
+        run: |
+          printf "\nconfigurations.all {\n    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'\n    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'\n}\n" >> app/build.gradle
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
